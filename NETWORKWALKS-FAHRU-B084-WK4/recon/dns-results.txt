@@ -1,0 +1,88 @@
+===== A RECORD =====
+
+; <<>> DiG 9.18.39-0ubuntu0.22.04.8-Ubuntu <<>> medirozahospital.com A
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 8005
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 4096
+;; QUESTION SECTION:
+;medirozahospital.com.		IN	A
+
+;; ANSWER SECTION:
+medirozahospital.com.	9812	IN	A	199.188.201.16
+
+;; Query time: 15 msec
+;; SERVER: 10.255.255.254#53(10.255.255.254) (UDP)
+;; WHEN: Fri Nov 27 23:01:07 WIB 2026
+;; MSG SIZE  rcvd: 65
+
+===== AAAA RECORD =====
+
+; <<>> DiG 9.18.39-0ubuntu0.22.04.8-Ubuntu <<>> medirozahospital.com AAAA
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 10778
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 4096
+;; QUESTION SECTION:
+;medirozahospital.com.		IN	AAAA
+
+;; Query time: 7 msec
+;; SERVER: 10.255.255.254#53(10.255.255.254) (UDP)
+;; WHEN: Fri Nov 27 23:01:07 WIB 2026
+;; MSG SIZE  rcvd: 49
+
+===== NS RECORD =====
+
+; <<>> DiG 9.18.39-0ubuntu0.22.04.8-Ubuntu <<>> medirozahospital.com NS
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 62080
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 4096
+;; QUESTION SECTION:
+;medirozahospital.com.		IN	NS
+
+;; ANSWER SECTION:
+medirozahospital.com.	859412	IN	NS	dns1.namecheaphosting.com.
+medirozahospital.com.	859412	IN	NS	dns2.namecheaphosting.com.
+
+;; Query time: 11 msec
+;; SERVER: 10.255.255.254#53(10.255.255.254) (UDP)
+;; WHEN: Fri Nov 27 23:01:07 WIB 2026
+;; MSG SIZE  rcvd: 104
+
+===== MX RECORD =====
+
+; <<>> DiG 9.18.39-0ubuntu0.22.04.8-Ubuntu <<>> medirozahospital.com MX
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 9954
+;; flags: qr rd ra; QUERY: 1, ANSWER: 3, AUTHORITY: 2, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 4096
+;; QUESTION SECTION:
+;medirozahospital.com.		IN	MX
+
+;; ANSWER SECTION:
+medirozahospital.com.	14387	IN	MX	20 mx3-hosting.jellyfish.systems.
+medirozahospital.com.	14387	IN	MX	5 mx1-hosting.jellyfish.systems.
+medirozahospital.com.	14387	IN	MX	10 mx2-hosting.jellyfish.systems.
+
+;; AUTHORITY SECTION:
+medirozahospital.com.	859412	IN	NS	dns2.namecheaphosting.com.
+medirozahospital.com.	859412	IN	NS	dns1.namecheaphosting.com.
+
+;; Query time: 11 msec
+;; SERVER: 10.255.255.254#53(10.255.255.254) (UDP)
+;; WHEN: Fri Nov 27 23:01:07 WIB 2026
+;; MSG SIZE  rcvd: 205
+

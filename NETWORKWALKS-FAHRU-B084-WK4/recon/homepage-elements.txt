@@ -1,0 +1,14 @@
+<a href="/staff/login.php">
+<a href="/contact.html">
+<a class="brand" href="/index.html">
+<a href="/index.html">
+<a href="/about.html">
+<a href="/doctors.html">
+<a href="/contact.html">
+<a class="btn-portal" href="/patient/login.php">
+<a class="btn btn-primary" href="/contact.html">
+<a class="btn btn-ghost" href="/doctors.html">
+<a href="/about.html">
+<a href="/doctors.html">
+<a href="/contact.html">
+<a href="/staff/login.php">

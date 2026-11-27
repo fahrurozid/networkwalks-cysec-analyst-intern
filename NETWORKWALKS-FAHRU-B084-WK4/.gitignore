@@ -1,0 +1,13 @@
+# Secrets and environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Raw session and credential material
+*cookie*
+*credentials*
+
+# Local archives
+*.tar.gz
+*.zip

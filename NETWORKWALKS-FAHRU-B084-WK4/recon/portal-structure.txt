@@ -1,0 +1,36 @@
+========== patient ==========
+--- Page title ---
+<title>Index of /patient/</title>
+--- Navigation links ---
+<a class="name" href="?ND"
+<a href="?MA"
+<a href="?SA"
+<a href="/"
+<a href="/patient/reports/"
+<a href="/patient/download.php"
+<a href="/patient/error_log"
+<a href="/patient/login.php"
+<a href="/patient/logout.php"
+<a href="/patient/portal.php"
+--- Forms ---
+<input type="text" name="keyword" id="filter-keyword" placeholder="Filter Name">
+========== staff ==========
+--- Page title ---
+<title>Index of /staff/</title>
+--- Navigation links ---
+<a class="name" href="?ND"
+<a href="?MA"
+<a href="?SA"
+<a href="/"
+<a href="/staff/login.php"
+--- Forms ---
+========== old ==========
+--- Page title ---
+<title>Index of /old/</title>
+--- Navigation links ---
+<a class="name" href="?ND"
+<a href="?MA"
+<a href="?SA"
+<a href="/"
+<a href="/old/mediroza_db_backup_2019.sql"
+--- Forms ---

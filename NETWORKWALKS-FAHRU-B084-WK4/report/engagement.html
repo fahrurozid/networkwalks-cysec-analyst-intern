@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>engagement</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+  </style>
+  <link rel="stylesheet" href="report.css" />
+</head>
+<body>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#penetration-testing-report"><span class="toc-section-number">1</span> Penetration Testing Report</a>
+<ul>
+<li><a href="#mediroza-general-hospital"><span class="toc-section-number">1.1</span> Mediroza General Hospital</a></li>
+<li><a href="#executive-summary"><span class="toc-section-number">1.2</span> 1. Executive Summary</a></li>
+<li><a href="#scope-and-methodology"><span class="toc-section-number">1.3</span> 2. Scope and Methodology</a>
+<ul>
+<li><a href="#scope"><span class="toc-section-number">1.3.1</span> 2.1 Scope</a></li>
+<li><a href="#testing-limitations"><span class="toc-section-number">1.3.2</span> 2.2 Testing limitations</a></li>
+<li><a href="#methodology"><span class="toc-section-number">1.3.3</span> 2.3 Methodology</a></li>
+</ul></li>
+<li><a href="#testing-environment-and-tools"><span class="toc-section-number">1.4</span> 3. Testing Environment and Tools</a></li>
+<li><a href="#findings-and-observations"><span class="toc-section-number">1.5</span> 4. Findings and Observations</a>
+<ul>
+<li><a href="#f-01-unauthenticated-directory-listing"><span class="toc-section-number">1.5.1</span> F-01 — Unauthenticated Directory Listing</a></li>
+<li><a href="#obs-02-robots.txt-and-sitemap-disclosure"><span class="toc-section-number">1.5.2</span> OBS-02 — robots.txt and Sitemap Disclosure</a></li>
+<li><a href="#obs-03-authentication-form-assessment"><span class="toc-section-number">1.5.3</span> OBS-03 — Authentication Form Assessment</a></li>
+<li><a href="#obs-04-tls-configuration"><span class="toc-section-number">1.5.4</span> OBS-04 — TLS Configuration</a></li>
+<li><a href="#obs-05-http-to-https-redirect"><span class="toc-section-number">1.5.5</span> OBS-05 — HTTP to HTTPS Redirect</a></li>
+<li><a href="#obs-06-patient-portal-authentication-redirect"><span class="toc-section-number">1.5.6</span> OBS-06 — Patient Portal Authentication Redirect</a></li>
+<li><a href="#obs-07-empty-login-post-response"><span class="toc-section-number">1.5.7</span> OBS-07 — Empty Login POST Response</a></li>
+<li><a href="#obs-08-patient-reports-directory-access-denied"><span class="toc-section-number">1.5.8</span> OBS-08 — Patient Reports Directory Access Denied</a></li>
+</ul></li>
+<li><a href="#risk-summary"><span class="toc-section-number">1.6</span> 5. Risk Summary</a></li>
+<li><a href="#recommendations-and-remediation-priority"><span class="toc-section-number">1.7</span> 6. Recommendations and Remediation Priority</a>
+<ul>
+<li><a href="#priority-1-disable-directory-indexing"><span class="toc-section-number">1.7.1</span> Priority 1 — Disable directory indexing</a></li>
+<li><a href="#priority-2-protect-sensitive-files"><span class="toc-section-number">1.7.2</span> Priority 2 — Protect sensitive files</a></li>
+<li><a href="#priority-3-enforce-authorization"><span class="toc-section-number">1.7.3</span> Priority 3 — Enforce authorization</a></li>
+<li><a href="#priority-4-review-authentication-and-sessions"><span class="toc-section-number">1.7.4</span> Priority 4 — Review authentication and sessions</a></li>
+<li><a href="#priority-5-improve-http-security-configuration"><span class="toc-section-number">1.7.5</span> Priority 5 — Improve HTTP security configuration</a></li>
+<li><a href="#priority-6-retest"><span class="toc-section-number">1.7.6</span> Priority 6 — Retest</a></li>
+</ul></li>
+<li><a href="#evidence-inventory"><span class="toc-section-number">1.8</span> 7. Evidence Inventory</a>
+<ul>
+<li><a href="#screenshots"><span class="toc-section-number">1.8.1</span> Screenshots</a></li>
+<li><a href="#html-evidence"><span class="toc-section-number">1.8.2</span> HTML evidence</a></li>
+<li><a href="#response-headers"><span class="toc-section-number">1.8.3</span> Response headers</a></li>
+<li><a href="#integrity-manifests"><span class="toc-section-number">1.8.4</span> Integrity manifests</a></li>
+</ul></li>
+<li><a href="#conclusion"><span class="toc-section-number">1.9</span> 8. Conclusion</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 data-number="1" id="penetration-testing-report"><span class="header-section-number">1</span> Penetration Testing Report</h1>
+<h2 data-number="1.1" id="mediroza-general-hospital"><span class="header-section-number">1.1</span> Mediroza General Hospital</h2>
+<p><strong>Target:</strong> https://medirozahospital.com<br />
+<strong>Assessment type:</strong> Black-box web application penetration test<br />
+<strong>Assessment period:</strong> November 2026<br />
+<strong>Environment:</strong> Authorized educational testing environment<br />
+<strong>Data classification:</strong> Mentor-confirmed synthetic test data<br />
+<strong>Report status:</strong> Final assessment report</p>
+<hr />
+<h2 data-number="1.2" id="executive-summary"><span class="header-section-number">1.2</span> 1. Executive Summary</h2>
+<p>A black-box security assessment was conducted against <code>https://medirozahospital.com</code> to identify exposed resources, review authentication mechanisms, and evaluate observable web application security controls.</p>
+<p>The assessment confirmed an unauthenticated directory-listing issue affecting three application paths:</p>
+<ul>
+<li><code>/patient/</code></li>
+<li><code>/staff/</code></li>
+<li><code>/old/</code></li>
+</ul>
+<p>The directory indexes disclose application paths and filenames, including a patient reports directory, a download endpoint, an error log filename, and an old database backup filename.</p>
+<p>The exposure increases the risk of information disclosure and may provide attackers with useful information about the application’s internal structure.</p>
+<p>However, the assessment did not establish that the listed reports, logs, or database backup could be retrieved. The patient reports directory returned HTTP 403 Forbidden when requested directly.</p>
+<p>The assessment also observed an authentication redirect on the patient portal, differences in session-cookie behavior between the two login endpoints, and several web-security hardening opportunities.</p>
+<p><strong>Overall conclusion:</strong> Directory indexing is the primary confirmed security finding. Further authenticated testing and file-level access-control validation are required to determine the full impact.</p>
+<hr />
+<h2 data-number="1.3" id="scope-and-methodology"><span class="header-section-number">1.3</span> 2. Scope and Methodology</h2>
+<h3 data-number="1.3.1" id="scope"><span class="header-section-number">1.3.1</span> 2.1 Scope</h3>
+<p>The authorized target was:</p>
+<p><code>https://medirozahospital.com</code></p>
+<p>Testing was restricted to the specified target domain.</p>
+<p>The assessment followed the assignment’s black-box testing approach and included:</p>
+<ul>
+<li>DNS and web-server reconnaissance.</li>
+<li>Public application and directory discovery.</li>
+<li>HTTP and HTTPS configuration inspection.</li>
+<li>TLS certificate inspection.</li>
+<li>Authentication form inspection.</li>
+<li>Unauthenticated endpoint response testing.</li>
+<li>Evidence preservation using screenshots and SHA-256 hashes.</li>
+</ul>
+<h3 data-number="1.3.2" id="testing-limitations"><span class="header-section-number">1.3.2</span> 2.2 Testing limitations</h3>
+<p>The assessment did not establish successful authentication bypass, unauthorized patient-record access, or staff-area access.</p>
+<p>The following objectives remain unverified:</p>
+<ul>
+<li>Retrieval of all three patient PDF reports.</li>
+<li>PDF encryption analysis and password recovery.</li>
+<li>Examination of retrieved reports and metadata.</li>
+<li>Identification of staff salary and shareholder information.</li>
+<li>Validation of any further critical server exposure.</li>
+</ul>
+<p>These objectives are not reported as completed because successful access and supporting evidence were not obtained.</p>
+<h3 data-number="1.3.3" id="methodology"><span class="header-section-number">1.3.3</span> 2.3 Methodology</h3>
+<p>Testing used low-impact HTTP requests, response-header inspection, HTML inspection, directory-index review, and TLS inspection.</p>
+<p>No denial-of-service testing was performed. No out-of-scope systems were intentionally tested.</p>
+<hr />
+<h2 data-number="1.4" id="testing-environment-and-tools"><span class="header-section-number">1.4</span> 3. Testing Environment and Tools</h2>
+<p><strong>Workstation:</strong> Ubuntu on Windows Subsystem for Linux 2<br />
+<strong>Architecture:</strong> x86_64</p>
+<p>Tools used or available during the assessment:</p>
+<ul>
+<li>curl — HTTP requests and response inspection.</li>
+<li>Chromium Headless — screenshot evidence.</li>
+<li>OpenSSL — TLS certificate and protocol inspection.</li>
+<li>WhatWeb — web technology fingerprinting.</li>
+<li>grep and standard Linux utilities — HTML inspection and evidence processing.</li>
+<li>SHA-256 utilities — evidence integrity hashes.</li>
+</ul>
+<p>The assessment identified LiteSpeed as the web server and PHP 8.2.36 through response headers.</p>
+<hr />
+<h2 data-number="1.5" id="findings-and-observations"><span class="header-section-number">1.5</span> 4. Findings and Observations</h2>
+<h3 data-number="1.5.1" id="f-01-unauthenticated-directory-listing"><span class="header-section-number">1.5.1</span> F-01 — Unauthenticated Directory Listing</h3>
+<p><strong>Severity:</strong> Medium<br />
+<strong>Status:</strong> Confirmed<br />
+<strong>Affected endpoints:</strong></p>
+<ul>
+<li><code>/patient/</code></li>
+<li><code>/staff/</code></li>
+<li><code>/old/</code></li>
+</ul>
+<h4 data-number="1.5.1.1" id="description"><span class="header-section-number">1.5.1.1</span> Description</h4>
+<p>Unauthenticated requests to the three affected paths returned HTTP 200 responses containing directory indexes.</p>
+<p>The patient directory listing disclosed entries including:</p>
+<ul>
+<li><code>reports/</code></li>
+<li><code>download.php</code></li>
+<li><code>error_log</code></li>
+<li><code>login.php</code></li>
+<li><code>logout.php</code></li>
+<li><code>portal.php</code></li>
+</ul>
+<p>The staff directory also exposed a directory index.</p>
+<p>The old directory listing disclosed the filename:</p>
+<p><code>mediroza_db_backup_2019.sql</code></p>
+<h4 data-number="1.5.1.2" id="evidence"><span class="header-section-number">1.5.1.2</span> Evidence</h4>
+<ul>
+<li>All three directory paths returned HTTP 200.</li>
+<li>The returned HTML pages contained directory-index titles and listed resource names.</li>
+<li>Screenshots were preserved:
+<ul>
+<li><code>F-01-patient-directory.png</code></li>
+<li><code>F-01-staff-directory.png</code></li>
+<li><code>F-01-old-directory.png</code></li>
+</ul></li>
+<li>HTML evidence and SHA-256 hashes were preserved.</li>
+</ul>
+<h4 data-number="1.5.1.3" id="impact"><span class="header-section-number">1.5.1.3</span> Impact</h4>
+<p>Directory indexing discloses application structure and resource names that may assist further attacks.</p>
+<p>The exposed patient-related paths and database-backup filename increase the potential impact if the corresponding files are accessible without appropriate authorization.</p>
+<p>The assessment did not retrieve or inspect the listed patient reports, logs, or database backup. Therefore, unauthorized disclosure of their contents is not established.</p>
+<h4 data-number="1.5.1.4" id="recommendation"><span class="header-section-number">1.5.1.4</span> Recommendation</h4>
+<ol type="1">
+<li>Disable directory indexing in the web-server configuration.</li>
+<li>Store database backups and logs outside public web roots.</li>
+<li>Remove obsolete backup files from publicly accessible directories.</li>
+<li>Enforce server-side authentication and authorization on patient and staff resources.</li>
+<li>Review file-download endpoints for authorization checks.</li>
+<li>Re-test all affected paths after remediation.</li>
+</ol>
+<hr />
+<h3 data-number="1.5.2" id="obs-02-robots.txt-and-sitemap-disclosure"><span class="header-section-number">1.5.2</span> OBS-02 — robots.txt and Sitemap Disclosure</h3>
+<p><strong>Status:</strong> Informational</p>
+<p>The <code>robots.txt</code> file identifies the following paths as disallowed for crawlers:</p>
+<ul>
+<li><code>/patient/</code></li>
+<li><code>/staff/</code></li>
+<li><code>/old/</code></li>
+</ul>
+<p>The sitemap lists public pages including the homepage, about, doctors, and contact pages.</p>
+<p>Robots directives are not access-control mechanisms. Sensitive paths must be protected by server-side controls.</p>
+<p><strong>Recommendation:</strong> Do not rely on robots.txt to protect confidential resources.</p>
+<hr />
+<h3 data-number="1.5.3" id="obs-03-authentication-form-assessment"><span class="header-section-number">1.5.3</span> OBS-03 — Authentication Form Assessment</h3>
+<p><strong>Status:</strong> Observed; server-side controls not fully assessed</p>
+<p>Both patient and staff login pages use POST forms with username and password fields and submit to <code>login.php</code>.</p>
+<p>The patient form includes a client-side show-password toggle. The staff form labels the username field as Staff ID.</p>
+<p>No visible registration link, password-reset link, or CSRF token was identified in the inspected HTML.</p>
+<p>This does not establish that server-side CSRF protection or account recovery functionality is absent.</p>
+<p><strong>Recommendation:</strong></p>
+<ul>
+<li>Implement and validate CSRF protection where appropriate.</li>
+<li>Provide secure account recovery procedures.</li>
+<li>Apply server-side input validation and authentication controls.</li>
+<li>Use secure password storage and account lockout or throttling protections appropriate to the application.</li>
+</ul>
+<hr />
+<h3 data-number="1.5.4" id="obs-04-tls-configuration"><span class="header-section-number">1.5.4</span> OBS-04 — TLS Configuration</h3>
+<p><strong>Status:</strong> No certificate validation issue observed</p>
+<p>The inspected endpoint negotiated TLS 1.3 using <code>TLS_AES_256_GCM_SHA384</code>.</p>
+<p>The certificate:</p>
+<ul>
+<li>Subject: <code>medirozahospital.com</code></li>
+<li>Issuer: SSL.com TLS Issuing RSA CA R1</li>
+<li>Verification result: OK</li>
+<li>Subject alternative names include the root domain and <code>www.medirozahospital.com</code>.</li>
+</ul>
+<p>No certificate verification error was observed.</p>
+<p><strong>Recommendation:</strong> Maintain certificate renewal and modern TLS configuration.</p>
+<hr />
+<h3 data-number="1.5.5" id="obs-05-http-to-https-redirect"><span class="header-section-number">1.5.5</span> OBS-05 — HTTP to HTTPS Redirect</h3>
+<p><strong>Status:</strong> Observed</p>
+<p>An HTTP request to the homepage returned HTTP 301 and redirected to the HTTPS endpoint.</p>
+<p>The tested HTTPS response did not include an HSTS header.</p>
+<p><strong>Recommendation:</strong> Consider implementing HTTP Strict Transport Security after confirming that all relevant subdomains support HTTPS.</p>
+<hr />
+<h3 data-number="1.5.6" id="obs-06-patient-portal-authentication-redirect"><span class="header-section-number">1.5.6</span> OBS-06 — Patient Portal Authentication Redirect</h3>
+<p><strong>Status:</strong> Authentication gate observed</p>
+<p>An unauthenticated request to <code>/patient/portal.php</code> returned HTTP 302 and redirected to <code>login.php</code>.</p>
+<p>The redirected login page returned HTTP 200.</p>
+<p>This demonstrates a redirect to the login page for the tested portal endpoint. It does not prove that every patient resource is protected.</p>
+<p><strong>Recommendation:</strong> Verify authorization independently for every patient-data endpoint and file-download operation.</p>
+<hr />
+<h3 data-number="1.5.7" id="obs-07-empty-login-post-response"><span class="header-section-number">1.5.7</span> OBS-07 — Empty Login POST Response</h3>
+<p><strong>Status:</strong> Observed</p>
+<p>An empty POST request to each login endpoint returned HTTP 200.</p>
+<p>The patient endpoint issued a PHP session cookie and returned no-cache headers.</p>
+<p>The staff endpoint did not issue a Set-Cookie header in the tested response.</p>
+<p>These observations do not demonstrate authentication success, authentication failure, or a bypass.</p>
+<p><strong>Recommendation:</strong> Review session initialization, cookie configuration, and authentication error handling.</p>
+<hr />
+<h3 data-number="1.5.8" id="obs-08-patient-reports-directory-access-denied"><span class="header-section-number">1.5.8</span> OBS-08 — Patient Reports Directory Access Denied</h3>
+<p><strong>Status:</strong> Access restriction observed</p>
+<p>A GET request to <code>/patient/reports/</code> returned HTTP 403 Forbidden.</p>
+<p>This indicates that the server denied the tested directory request. It does not establish whether individual files are protected by equivalent authorization controls.</p>
+<p><strong>Recommendation:</strong> Validate access control for individual files and download endpoints using authorized test accounts.</p>
+<hr />
+<h2 data-number="1.6" id="risk-summary"><span class="header-section-number">1.6</span> 5. Risk Summary</h2>
+<table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Finding</th>
+<th>Rating</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F-01</td>
+<td>Unauthenticated directory listing</td>
+<td>Medium</td>
+</tr>
+<tr class="even">
+<td>OBS-02</td>
+<td>robots.txt and sitemap disclosure</td>
+<td>Informational</td>
+</tr>
+<tr class="odd">
+<td>OBS-03</td>
+<td>Authentication form observations</td>
+<td>Informational</td>
+</tr>
+<tr class="even">
+<td>OBS-04</td>
+<td>TLS configuration</td>
+<td>No issue observed</td>
+</tr>
+<tr class="odd">
+<td>OBS-05</td>
+<td>Missing observed HSTS header</td>
+<td>Low / hardening</td>
+</tr>
+<tr class="even">
+<td>OBS-06</td>
+<td>Patient portal redirects to login</td>
+<td>Positive control observed</td>
+</tr>
+<tr class="odd">
+<td>OBS-07</td>
+<td>Empty login POST behavior</td>
+<td>Informational</td>
+</tr>
+<tr class="even">
+<td>OBS-08</td>
+<td>Patient reports directory returns 403</td>
+<td>Positive restriction observed</td>
+</tr>
+</tbody>
+</table>
+<p>F-01 may warrant a higher rating if subsequent authorized testing confirms public access to sensitive files.</p>
+<hr />
+<h2 data-number="1.7" id="recommendations-and-remediation-priority"><span class="header-section-number">1.7</span> 6. Recommendations and Remediation Priority</h2>
+<h3 data-number="1.7.1" id="priority-1-disable-directory-indexing"><span class="header-section-number">1.7.1</span> Priority 1 — Disable directory indexing</h3>
+<p>Disable directory browsing for the affected application directories. Verify that direct requests no longer expose directory contents.</p>
+<h3 data-number="1.7.2" id="priority-2-protect-sensitive-files"><span class="header-section-number">1.7.2</span> Priority 2 — Protect sensitive files</h3>
+<p>Move database backups, logs, and confidential documents outside publicly accessible web directories.</p>
+<h3 data-number="1.7.3" id="priority-3-enforce-authorization"><span class="header-section-number">1.7.3</span> Priority 3 — Enforce authorization</h3>
+<p>Require server-side authorization checks for patient reports, staff resources, and all file-download operations.</p>
+<h3 data-number="1.7.4" id="priority-4-review-authentication-and-sessions"><span class="header-section-number">1.7.4</span> Priority 4 — Review authentication and sessions</h3>
+<p>Review session lifecycle, cookie attributes, CSRF protection, password recovery, and authentication error handling.</p>
+<h3 data-number="1.7.5" id="priority-5-improve-http-security-configuration"><span class="header-section-number">1.7.5</span> Priority 5 — Improve HTTP security configuration</h3>
+<p>Consider HSTS and other appropriate security headers, including Content-Security-Policy, X-Content-Type-Options, X-Frame-Options or frame-ancestors, and Referrer-Policy.</p>
+<h3 data-number="1.7.6" id="priority-6-retest"><span class="header-section-number">1.7.6</span> Priority 6 — Retest</h3>
+<p>After remediation, repeat the affected requests and verify that directory indexes and sensitive files are no longer publicly accessible.</p>
+<hr />
+<h2 data-number="1.8" id="evidence-inventory"><span class="header-section-number">1.8</span> 7. Evidence Inventory</h2>
+<h3 data-number="1.8.1" id="screenshots"><span class="header-section-number">1.8.1</span> Screenshots</h3>
+<ul>
+<li><code>report/screenshots/F-01-patient-directory.png</code></li>
+<li><code>report/screenshots/F-01-staff-directory.png</code></li>
+<li><code>report/screenshots/F-01-old-directory.png</code></li>
+</ul>
+<h3 data-number="1.8.2" id="html-evidence"><span class="header-section-number">1.8.2</span> HTML evidence</h3>
+<ul>
+<li><code>recon/patient-directory.html</code></li>
+<li><code>recon/staff-directory.html</code></li>
+<li><code>recon/old-directory.html</code></li>
+<li><code>recon/patient-login.html</code></li>
+<li><code>recon/staff-login.html</code></li>
+<li><code>recon/patient-reports-directory.html</code></li>
+</ul>
+<h3 data-number="1.8.3" id="response-headers"><span class="header-section-number">1.8.3</span> Response headers</h3>
+<ul>
+<li><code>evidence/headers/homepage.txt</code></li>
+<li><code>evidence/headers/patient-login.txt</code></li>
+<li><code>evidence/headers/staff-login.txt</code></li>
+<li><code>evidence/headers/patient-reports.txt</code></li>
+</ul>
+<h3 data-number="1.8.4" id="integrity-manifests"><span class="header-section-number">1.8.4</span> Integrity manifests</h3>
+<ul>
+<li><code>evidence/directory-listing-hashes.txt</code></li>
+<li><code>evidence/robots-sitemap-hashes.txt</code></li>
+<li><code>evidence/screenshot-hashes.txt</code></li>
+</ul>
+<hr />
+<h2 data-number="1.9" id="conclusion"><span class="header-section-number">1.9</span> 8. Conclusion</h2>
+<p>The assessment confirmed that unauthenticated users can view directory listings in the patient, staff, and old application directories.</p>
+<p>This represents an information-disclosure weakness that should be remediated by disabling directory indexing and protecting sensitive resources.</p>
+<p>The patient portal redirected unauthenticated requests to its login page, while the patient reports directory returned HTTP 403 during the tested request.</p>
+<p>The available evidence supports the confirmed directory-listing finding and several supporting observations. It does not establish successful access to confidential reports, authentication bypass, PDF decryption, or disclosure of staff and shareholder information.</p>
+<p>Further authorized testing is required to complete those objectives and determine whether additional vulnerabilities exist.</p>
+</body>
+</html>
