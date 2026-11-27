@@ -328,16 +328,16 @@ files and download endpoints using authorized test accounts.
 
 ## 5. Risk Summary
 
-| ID | Finding | Rating |
-|---|---|---|
-| F-01 | Unauthenticated directory listing | Medium |
-| OBS-02 | robots.txt and sitemap disclosure | Informational |
-| OBS-03 | Authentication form observations | Informational |
-| OBS-04 | TLS configuration | No issue observed |
-| OBS-05 | Missing observed HSTS header | Low / hardening |
-| OBS-06 | Patient portal redirects to login | Positive control observed |
-| OBS-07 | Empty login POST behavior | Informational |
-| OBS-08 | Patient reports directory returns 403 | Positive restriction observed |
+| ID | Finding | Severity | Assessment |
+|---|---|---|---|
+| F-01 | Unauthenticated directory listing | <span class="severity severity-medium">MEDIUM</span> | Confirmed vulnerability |
+| OBS-02 | robots.txt and sitemap disclosure | <span class="severity severity-info">INFO</span> | Informational observation |
+| OBS-03 | Authentication form observations | <span class="severity severity-info">INFO</span> | Informational observation |
+| OBS-04 | TLS configuration | <span class="severity severity-info">INFO</span> | No issue observed |
+| OBS-05 | Missing observed HSTS header | <span class="severity severity-low">LOW</span> | Security hardening opportunity |
+| OBS-06 | Patient portal redirects to login | <span class="severity severity-info">INFO</span> | Positive control observed |
+| OBS-07 | Empty login POST behavior | <span class="severity severity-info">INFO</span> | Informational observation |
+| OBS-08 | Patient reports directory returns 403 | <span class="severity severity-info">INFO</span> | Access restriction observed |
 
 F-01 may warrant a higher rating if subsequent authorized
 testing confirms public access to sensitive files.
